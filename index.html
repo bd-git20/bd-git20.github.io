@@ -1,244 +1,950 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mathieu Djossou | Modélisation, Data Science & IA</title>
-<meta name="description" content="Mathieu Djossou, étudiant en Master 1 Ingénierie des Systèmes Complexes à l'EILCO (Calais) : modélisation, data science et intelligence artificielle.">
+
+<title>Mathieu Djossou | Calcul scientifique, Data Science & IA</title>
+
+<meta name="description" content="Mathieu Djossou, étudiant en Master 1 Ingénierie des Systèmes Complexes à l'EILCO : calcul scientifique, Data Science et intelligence artificielle.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#ffffff;--bg2:#f3f6f8;--text:#101418;--muted:#566370;--line:#dde3e8;--accent:#0b6e7f;--accent-text:#ffffff;--chip:#ffffff}
-:root[data-theme="dark"]{--bg:#000000;--bg2:#101417;--text:#f2f5f7;--muted:#9aa7b2;--line:#252b30;--accent:#5fd0c8;--accent-text:#00100f;--chip:#ffffff}
+:root{
+  --bg:#ffffff;
+  --bg2:#f3f6f8;
+  --text:#101418;
+  --muted:#566370;
+  --line:#dde3e8;
+  --accent:#0b6e7f;
+  --accent-text:#ffffff;
+  --chip:#ffffff
+}
+
+:root[data-theme="dark"]{
+  --bg:#000000;
+  --bg2:#101417;
+  --text:#f2f5f7;
+  --muted:#9aa7b2;
+  --line:#252b30;
+  --accent:#5fd0c8;
+  --accent-text:#00100f;
+  --chip:#ffffff
+}
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;transition:background .25s,color .25s}
-h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;line-height:1.15;margin:0}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:72px
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:400 17px/1.6 "DM Sans",system-ui,sans-serif;
+  transition:background .25s,color .25s
+}
+
+h1,h2,h3{
+  font-family:"Bricolage Grotesque","DM Sans",sans-serif;
+  line-height:1.15;
+  margin:0
+}
+
 a{color:inherit}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-nav{display:flex;gap:18px;overflow-x:auto}
-nav a{text-decoration:none;color:var(--muted);font-size:15px;white-space:nowrap}
+
+.wrap{
+  max-width:960px;
+  margin:0 auto;
+  padding:0 20px
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:var(--bg);
+  border-bottom:1px solid var(--line)
+}
+
+header .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:60px;
+  gap:12px
+}
+
+nav{
+  display:flex;
+  gap:18px;
+  overflow-x:auto
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--muted);
+  font-size:15px;
+  white-space:nowrap
+}
+
 nav a:hover{color:var(--text)}
-.btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1.5px solid var(--text);background:transparent;color:var(--text);font:500 15px "DM Sans",sans-serif;text-decoration:none;cursor:pointer}
-.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+
+.btn{
+  display:inline-block;
+  padding:11px 20px;
+  border-radius:999px;
+  border:1.5px solid var(--text);
+  background:transparent;
+  color:var(--text);
+  font:500 15px "DM Sans",sans-serif;
+  text-decoration:none;
+  cursor:pointer
+}
+
+.btn.main{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--accent-text)
+}
+
 .btn:hover{opacity:.85}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#theme{padding:8px 14px;font-size:14px;flex:none}
-section{padding:64px 0;border-bottom:1px solid var(--line)}
-section h2{font-size:clamp(28px,5vw,38px);margin-bottom:12px}
-.lead{color:var(--muted);max-width:60ch;margin:0 0 28px}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px
+}
+
+#theme{
+  padding:8px 14px;
+  font-size:14px;
+  flex:none
+}
+
+section{
+  padding:64px 0;
+  border-bottom:1px solid var(--line)
+}
+
+section h2{
+  font-size:clamp(28px,5vw,38px);
+  margin-bottom:12px
+}
+
+.lead{
+  color:var(--muted);
+  max-width:65ch;
+  margin:0 0 28px
+}
+
 .hero{padding:72px 0 64px}
-.hero h1{font-size:clamp(40px,9vw,76px);font-weight:800;letter-spacing:-.02em}
-.hero .role{font:700 clamp(20px,4vw,28px) "Bricolage Grotesque",sans-serif;color:var(--accent);margin:14px 0 18px}
-.hero p{max-width:56ch;color:var(--muted);margin:0 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.status{display:inline-block;margin-top:26px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted)}
-.focus{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px}
-.box h3{font-size:20px;margin-bottom:8px}
-.box p{margin:0;color:var(--muted);font-size:16px}
+
+.hero h1{
+  font-size:clamp(40px,9vw,76px);
+  font-weight:800;
+  letter-spacing:-.02em
+}
+
+.hero .role{
+  font:700 clamp(20px,4vw,28px) "Bricolage Grotesque",sans-serif;
+  color:var(--accent);
+  margin:14px 0 18px
+}
+
+.hero p{
+  max-width:65ch;
+  color:var(--muted);
+  margin:0 0 28px
+}
+
+.cta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px
+}
+
+.focus{
+  display:grid;
+  gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr))
+}
+
+.box{
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:22px
+}
+
+.box h3{
+  font-size:20px;
+  margin-bottom:8px
+}
+
+.box p{
+  margin:0;
+  color:var(--muted);
+  font-size:16px
+}
+
 .group{margin-bottom:26px}
-.group h3{font-size:18px;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{display:flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);font-size:15px}
-.chip i{width:30px;height:30px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:11px;color:#101418}
-.chip img{width:18px;height:18px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.filters button{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 15px "DM Sans",sans-serif;cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.projects{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+
+.group h3{
+  font-size:18px;
+  margin-bottom:12px
+}
+
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px
+}
+
+.chip{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:6px 14px 6px 6px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--bg2);
+  font-size:15px
+}
+
+.chip i{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--chip);
+  display:grid;
+  place-items:center;
+  font-style:normal;
+  font-weight:700;
+  font-size:11px;
+  color:#101418
+}
+
+.chip img{
+  width:18px;
+  height:18px
+}
+
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:22px
+}
+
+.filters button{
+  padding:8px 16px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--muted);
+  font:500 15px "DM Sans",sans-serif;
+  cursor:pointer
+}
+
+.filters button[aria-pressed="true"]{
+  background:var(--text);
+  color:var(--bg);
+  border-color:var(--text)
+}
+
+.projects{
+  display:grid;
+  gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr))
+}
+
+.card{
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  gap:10px
+}
+
 .card[hidden]{display:none}
-.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--accent-text)}
+
+.tag{
+  align-self:flex-start;
+  font-size:13px;
+  font-weight:700;
+  padding:3px 10px;
+  border-radius:999px;
+  background:var(--accent);
+  color:var(--accent-text)
+}
+
 .card h3{font-size:21px}
-.card p{margin:0;color:var(--muted);font-size:16px}
+
+.card p{
+  margin:0;
+  color:var(--muted);
+  font-size:16px
+}
+
 .card small{color:var(--muted)}
-.card a.more{font-weight:700;color:var(--accent)}
-.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 18px}
-.todo{border-style:dashed}
-.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.list li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+
+.card a.more{
+  font-weight:700;
+  color:var(--accent)
+}
+
+.links{
+  margin-top:auto;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 18px
+}
+
+.list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:12px
+}
+
+.list li{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  padding:14px 0;
+  border-bottom:1px solid var(--line)
+}
+
 .list b{font-weight:700}
+
 .list span{color:var(--muted)}
-footer{padding:36px 0 56px;color:var(--muted);font-size:15px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+footer{
+  padding:36px 0 56px;
+  color:var(--muted);
+  font-size:15px
+}
+
+@media (max-width:600px){
+  header .wrap{gap:8px}
+  nav{gap:13px}
+  nav a{font-size:13px}
+  #theme{font-size:12px;padding:7px 10px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{
+    transition:none!important;
+    scroll-behavior:auto!important
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="wrap">
     <nav aria-label="Navigation principale">
-      <a href="#accueil">Accueil</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#cours">Cours en ligne</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
+      <a href="#accueil">Accueil</a>
+      <a href="#focus">Domaines</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#cours">Cours en ligne</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <button class="btn" id="theme" type="button" aria-label="Changer de thème">Mode clair</button>
+
+    <button class="btn" id="theme" type="button" aria-label="Changer de thème">
+      Mode clair
+    </button>
   </div>
 </header>
 
 <main>
+
+<!-- ACCUEIL -->
 <section class="hero" id="accueil">
   <div class="wrap">
+
     <h1>Mathieu Djossou</h1>
-    <div class="role">Modélisation, Data Science &amp; IA</div>
-    <p>Étudiant en Master 1 Ingénierie des Systèmes Complexes à l'EILCO (Calais), après une licence de mathématiques fondamentales et une licence TIC. Je m'intéresse à la façon de représenter un problème par des équations et des modèles, puis d'en tirer des résultats grâce au calcul numérique et à l'apprentissage automatique. Mon socle en mathématiques me permet de comprendre les méthodes que j'utilise, pas seulement de les appliquer. Je travaille en Python et je me forme au traitement du signal et d'image.</p>
+
+    <div class="role">
+      Calcul scientifique | Data Science | Intelligence artificielle
+    </div>
+
+    <p>
+      Étudiant en Master 1 Ingénierie des Systèmes Complexes à l'EILCO
+      (Calais), titulaire d'une licence en mathématiques fondamentales
+      et d'une licence en technologies de l'information et de la
+      communication (TIC).
+
+      Je m'intéresse à trois domaines complémentaires : le calcul
+      scientifique, la Data Science et l'intelligence artificielle.
+
+      En calcul scientifique, j'explore les méthodes numériques et
+      les algorithmes de résolution de problèmes mathématiques.
+      En Data Science, je m'intéresse à l'analyse statistique,
+      à l'exploration et à l'exploitation des données.
+      En intelligence artificielle, je développe mes connaissances
+      en apprentissage automatique (Machine Learning) et en
+      apprentissage profond (Deep Learning).
+
+      Mon parcours en mathématiques me permet d'aborder ces domaines
+      avec une compréhension de leurs fondements théoriques,
+      au-delà de leur simple mise en œuvre.
+    </p>
+
     <div class="cta">
       <a class="btn main" href="#projets">Voir mes projets</a>
-      <a class="btn" href="https://github.com/bd-git20" target="_blank" rel="noopener">GitHub</a>
-      <!-- À REMPLACER par ton lien LinkedIn -->
-      <a class="btn" href="https://www.linkedin.com/in/mathieu-djossou-8766a2401/" target="_blank" rel="noopener">LinkedIn</a>
+
+      <a class="btn" href="https://github.com/bd-git20"
+         target="_blank" rel="noopener">GitHub</a>
+
+      <a class="btn"
+         href="https://www.linkedin.com/in/mathieu-djossou-8766a2401/"
+         target="_blank" rel="noopener">LinkedIn</a>
     </div>
+
   </div>
 </section>
 
+
+<!-- DOMAINES D'INTERET -->
 <section id="focus">
   <div class="wrap">
-    <h2>Ce que je fais</h2>
-    <p class="lead">Des modèles qui apprennent à partir de données, et des méthodes mathématiques dont je sais expliquer le fonctionnement et les limites.</p>
+
+    <h2>Domaines d'intérêt</h2>
+
+    <p class="lead">
+      Trois domaines complémentaires à l'intersection des
+      mathématiques, de l'informatique et de l'exploitation des données.
+    </p>
+
     <div class="focus">
-      <div class="box"><h3>Machine learning et NLP</h3><p>Compétence principale. Classer des textes, entraîner des modèles avec Scikit-learn et Hugging Face, comparer leurs performances et déployer une application.</p></div>
-      <div class="box"><h3>Calcul scientifique</h3><p>Compétence principale. Résoudre de grands systèmes linéaires creux, régulariser un problème et comparer des méthodes itératives (gradient conjugué et variantes).</p></div>
-      <div class="box"><h3>Signal et image</h3><p>Compétence secondaire, en développement. Traitement du signal et imagerie étudiés au semestre 1 à l'EILCO, avec le débruitage d'image comme premier projet.</p></div>
+
+      <div class="box">
+        <h3>Calcul scientifique</h3>
+        <p>
+          Étude et implémentation de méthodes numériques pour la
+          résolution de problèmes mathématiques. Je m'intéresse
+          particulièrement aux systèmes linéaires creux, aux méthodes
+          itératives (gradient conjugué et variantes), à l'optimisation
+          numérique et à l'analyse de la convergence.
+        </p>
+      </div>
+
+      <div class="box">
+        <h3>Data Science</h3>
+        <p>
+          Exploration, préparation et analyse statistique des données.
+          Je m'intéresse à l'identification de tendances, à la
+          visualisation et à l'interprétation des résultats pour
+          extraire des informations pertinentes à partir de jeux
+          de données.
+        </p>
+      </div>
+
+      <div class="box">
+        <h3>Intelligence artificielle</h3>
+        <p>
+          Exploration des méthodes d'apprentissage automatique
+          (Machine Learning) et d'apprentissage profond (Deep Learning).
+          Je m'intéresse notamment à la classification, à la prédiction
+          et au traitement automatique du langage naturel (NLP),
+          avec des outils tels que Scikit-learn et Hugging Face.
+        </p>
+      </div>
+
     </div>
   </div>
 </section>
 
+
+<!-- PROJETS -->
 <section id="projets">
   <div class="wrap">
+
     <h2>Projets</h2>
-    <p class="lead">Filtre par type : projets de cours, soutenances, stage, ou signal et image.</p>
+
+    <p class="lead">
+      Des réalisations académiques et professionnelles illustrant
+      mes travaux en calcul scientifique, Data Science, intelligence
+      artificielle et développement informatique.
+    </p>
+
     <div class="filters" role="group" aria-label="Filtrer les projets">
       <button type="button" data-f="all" aria-pressed="true">Tous</button>
       <button type="button" data-f="acad" aria-pressed="false">Académiques</button>
-      <button type="button" data-f="sout" aria-pressed="false">Soutenances</button>
       <button type="button" data-f="stage" aria-pressed="false">Stage</button>
       <button type="button" data-f="img" aria-pressed="false">Signal et image</button>
     </div>
+
     <div class="projects">
+
+      <!-- PROJET DATA SCIENCE ET IA -->
       <article class="card" data-t="acad">
-        <span class="tag">Académique</span>
+
+        <span class="tag">Académique · Data Science & IA</span>
+
         <h3>Analyse de sentiment des critiques AlloCiné</h3>
-        <p>Projet de Master 1 à l'IMSP : on écrit une critique de film en français et l'application indique si l'avis est positif ou négatif, avec son niveau de confiance. Elle compare les résultats d'un modèle classique et d'un second modèle.</p>
-        <small>Python · Traitement du langage (NLP) · Hugging Face · 2025-2026</small>
+
+        <p>
+          Développement d'une application permettant de déterminer
+          si une critique de film rédigée en français exprime un
+          sentiment positif ou négatif. Le projet repose sur
+          l'entraînement et la comparaison de modèles de classification
+          ainsi que sur l'analyse de leurs performances.
+        </p>
+
+        <small>
+          Python · NLP · Machine Learning · Hugging Face · 2025-2026
+        </small>
+
         <div class="links">
-          <a class="more" href="https://huggingface.co/spaces/bdjs-hugging/allocine_sentiment" target="_blank" rel="noopener">Essayer l'application</a>
-          <a class="more" href="https://huggingface.co/spaces/bdjs-hugging/allocine_sentiment/tree/main" target="_blank" rel="noopener">Voir le code</a>
+          <a class="more"
+             href="https://huggingface.co/spaces/bdjs-hugging/allocine_sentiment"
+             target="_blank" rel="noopener">
+            Essayer l'application
+          </a>
+
+          <a class="more"
+             href="https://huggingface.co/spaces/bdjs-hugging/allocine_sentiment/tree/main"
+             target="_blank" rel="noopener">
+            Voir le code
+          </a>
         </div>
+
       </article>
+
+
+      <!-- PROJET AUTOMATISATION -->
       <article class="card" data-t="stage">
-        <span class="tag">Stage</span>
+
+        <span class="tag">Stage · Automatisation</span>
+
         <h3>Automatisation de rappels par email</h3>
-        <p>Système d'envoi automatique de rappels avec N8N, relié à la base de données existante de la Cour Suprême du Bénin.</p>
-        <small>N8N · Bases de données · 2024</small>
-        <!-- À REMPLACER par le lien du dépôt -->
-        <div class="links"><a class="more" href="https://github.com/bd-git20/NOM_DU_DEPOT">Voir le code</a></div>
+
+        <p>
+          Conception d'un système d'envoi automatique de rappels
+          par email avec n8n, connecté à la base de données existante
+          de la Cour Suprême du Bénin.
+        </p>
+
+        <small>
+          n8n · Bases de données · Automatisation · 2024
+        </small>
+
+        <div class="links">
+          <a class="more"
+             href="https://github.com/bd-git20/NOM_DU_DEPOT"
+             target="_blank" rel="noopener">
+            Voir le code
+          </a>
+        </div>
+
       </article>
+
+
+      <!-- PROJET CALCUL SCIENTIFIQUE ET IMAGE -->
       <article class="card" data-t="img">
-        <span class="tag">Académique · M1 MISC</span>
+
+        <span class="tag">Académique · Calcul scientifique</span>
+
         <h3>Restauration d'images par systèmes linéaires creux</h3>
-        <p>Débruitage d'image par régularisation de Tikhonov : on résout un grand système linéaire creux avec le gradient conjugué (CG, CG préconditionné, BiCG, BiCGSTAB) et on compare leur coût au solveur direct. Gain d'environ 6 dB de PSNR sur l'image bruitée. Le nombre d'itérations reste presque constant quand la taille de l'image augmente, car le conditionnement est borné.</p>
-        <small>MATLAB · Algèbre linéaire creuse · Méthodes itératives · EILCO 2026-2027</small>
-        <div class="links"><a class="more" href="https://github.com/bd-git20/restauration-image-tikhonov" target="_blank" rel="noopener">Voir le code</a></div>
+
+        <p>
+          Étude du débruitage d'images par régularisation de Tikhonov.
+          Le problème est formulé sous la forme d'un système linéaire
+          creux, résolu à l'aide de plusieurs méthodes itératives :
+          gradient conjugué (CG), CG préconditionné, BiCG et BiCGSTAB.
+
+          Les méthodes sont comparées selon leur précision,
+          leur convergence et leur coût de calcul.
+          Les expériences réalisées montrent un gain d'environ
+          6 dB en PSNR par rapport à l'image bruitée.
+        </p>
+
+        <small>
+          MATLAB · Algèbre linéaire creuse · Méthodes itératives ·
+          Traitement d'image · EILCO 2026-2027
+        </small>
+
+        <div class="links">
+          <a class="more"
+             href="https://github.com/bd-git20/restauration-image-tikhonov"
+             target="_blank" rel="noopener">
+            Voir le code
+          </a>
+        </div>
+
       </article>
-      <article class="card" data-t="sout">
-        <span class="tag">Soutenance</span>
-        <h3>Projet de soutenance, Licence TIC</h3>
-        <p>Projet de fin de licence à l'IMSP : analyse du besoin, conception, développement, puis présentation devant un jury. Il mobilise mes bases en programmation et en bases de données.</p>
-        <small>Programmation · Bases de données · 2024</small>
-        <div class="links"><a class="more" href="https://github.com/bd-git20/NOM_DU_DEPOT">Voir le code</a></div>
+
+
+      <!-- PROJET DE FIN DE LICENCE -->
+      <article class="card" data-t="acad">
+
+        <span class="tag">Académique · Licence TIC</span>
+
+        <h3>Projet de fin de licence en TIC</h3>
+
+        <p>
+          Projet de fin de licence réalisé à l'IMSP : analyse du besoin,
+          conception et développement d'une solution informatique,
+          suivis d'une présentation devant un jury. Ce travail a mobilisé
+          mes connaissances en programmation et en bases de données.
+        </p>
+
+        <small>
+          Programmation · Bases de données · 2024
+        </small>
+
+        <div class="links">
+          <a class="more"
+             href="https://github.com/bd-git20/NOM_DU_DEPOT"
+             target="_blank" rel="noopener">
+            Voir le code
+          </a>
+        </div>
+
       </article>
-      <article class="card" data-t="sout">
-        <span class="tag">Soutenance</span>
-        <h3>Travail de fin de licence, Mathématiques</h3>
-        <p>Étude rigoureuse d'un sujet de mathématiques fondamentales, rédigée et soutenue à la FAST. Cette formation est la base de mon approche de l'apprentissage automatique.</p>
-        <small>Analyse · Algèbre · Probabilités · 2023</small>
-        <div class="links"><a class="more" href="https://github.com/bd-git20/NOM_DU_DEPOT">Voir le code</a></div>
-      </article>
+
     </div>
   </div>
 </section>
 
+
+<!-- COMPETENCES -->
 <section id="competences">
   <div class="wrap">
+
     <h2>Compétences</h2>
-    <p class="lead">Les compétences principales sont celles de mes projets terminés. Les secondaires sont celles que je développe au semestre 1.</p>
-    <div class="group"><h3>Principales : machine learning et données</h3><div class="chips" data-d="python:Python|pandas:Pandas|numpy:NumPy|scikitlearn:Scikit-learn|jupyter:Jupyter|:NLP|:Hugging Face|:SQL|:Power BI"></div></div>
-    <div class="group"><h3>Principales : mathématiques et calcul scientifique</h3><div class="chips" data-d="matlab:MATLAB|:Algèbre linéaire|:Systèmes linéaires creux|:Méthodes itératives|:Probabilités et statistiques|:Analyse"></div></div>
-    <div class="group"><h3>Secondaires : signal et image</h3><div class="chips" data-d=":Traitement du signal|:Traitement d'image|:Restauration d'image"></div></div>
-    <div class="group"><h3>Outils et développement</h3><div class="chips" data-d="git:Git|docker:Docker|linux:Linux Ubuntu|:N8N|html5:HTML|javascript:JavaScript|php:PHP|symfony:Symfony|postgresql:PostgreSQL"></div></div>
+
+    <p class="lead">
+      Méthodes mathématiques, outils scientifiques et technologies
+      informatiques mobilisés dans mes projets et mon parcours de formation.
+    </p>
+
+
+    <!-- CALCUL SCIENTIFIQUE -->
+    <div class="group">
+
+      <h3>Calcul scientifique et mathématiques appliquées</h3>
+
+      <div class="chips"
+           data-d="matlab:MATLAB|python:Python|numpy:NumPy|scipy:SciPy|:Algèbre linéaire|:Systèmes linéaires creux|:Méthodes itératives|:Gradient conjugué|:Optimisation numérique|:Analyse numérique">
+      </div>
+
+    </div>
+
+
+    <!-- DATA SCIENCE -->
+    <div class="group">
+
+      <h3>Data Science et analyse de données</h3>
+
+      <div class="chips"
+           data-d="python:Python|pandas:Pandas|numpy:NumPy|postgresql:PostgreSQL|:SQL|jupyter:Jupyter|:Statistiques|:Analyse exploratoire|:Visualisation de données">
+      </div>
+
+    </div>
+
+
+    <!-- INTELLIGENCE ARTIFICIELLE -->
+    <div class="group">
+
+      <h3>Intelligence artificielle</h3>
+
+      <div class="chips"
+           data-d="scikitlearn:Scikit-learn|:Machine Learning|:Classification|:Régression|:NLP|:Hugging Face|:Deep Learning">
+      </div>
+
+    </div>
+
+
+    <!-- APPLICATIONS -->
+    <div class="group">
+
+      <h3>Domaines d'application : signal et image</h3>
+
+      <div class="chips"
+           data-d=":Traitement du signal|:Analyse fréquentielle|:Filtrage numérique|:Traitement d'image|:Débruitage d'image|:Restauration d'image">
+      </div>
+
+    </div>
+
+
+    <!-- OUTILS -->
+    <div class="group">
+
+      <h3>Outils et environnement de développement</h3>
+
+      <div class="chips"
+           data-d="git:Git|docker:Docker|linux:Linux|:n8n|html5:HTML|javascript:JavaScript|php:PHP|symfony:Symfony|postgresql:PostgreSQL">
+      </div>
+
+    </div>
+
   </div>
 </section>
 
+
+<!-- COURS EN LIGNE -->
 <section id="cours">
   <div class="wrap">
+
     <h2>Cours en ligne</h2>
-    <p class="lead">Formations suivies sur DataCamp. Le portfolio DataCamp ayant été supprimé, je liste ici mes cours terminés.</p>
+
+    <p class="lead">
+      Formations suivies sur DataCamp. Mon portfolio DataCamp
+      n'étant plus disponible, je liste ici les cours terminés.
+    </p>
+
     <ul class="list">
-      <li><b>Introduction to Python</b><span>DataCamp</span></li>
-      <li><b>D'autres cours viendront s'ajouter ici</b><span>Mise à jour régulière</span></li>
+      <li>
+        <b>Introduction to Python</b>
+        <span>DataCamp</span>
+      </li>
+
+      <li>
+        <b>D'autres cours viendront s'ajouter ici</b>
+        <span>Mise à jour régulière</span>
+      </li>
     </ul>
+
   </div>
 </section>
 
+
+<!-- PARCOURS -->
 <section id="parcours">
   <div class="wrap">
+
     <h2>Parcours</h2>
-    <p class="lead">Un parcours construit autour des mathématiques, de l'analyse de données et de l'automatisation.</p>
+
+    <p class="lead">
+      Un parcours académique construit autour des mathématiques,
+      de l'informatique, de l'analyse des données et des systèmes complexes.
+    </p>
+
     <ul class="list">
-      <li><b>Master 1 Ingénierie des Systèmes Complexes, EILCO (Calais)</b><span>Depuis septembre 2026</span></li>
-      <li><b>Semestre 1 (Master 1 MISC) : mathématiques, traitement du signal, imagerie</b><span>2026</span></li>
-      <li><b>Master 1 Data Science, IMSP, UAC (Bénin)</b><span>2025-2026</span></li>
-      <li><b>Licence TIC, IMSP, UAC (Bénin)</b><span>Obtenue</span></li>
-      <li><b>Licence Mathématiques Fondamentales, FAST, UAC (Bénin)</b><span>Obtenue</span></li>
-      <li><b>Stagiaire informatique, Cour Suprême du Bénin</b><span>3 mois, 2024</span></li>
+
+      <li>
+        <b>Master 1 Ingénierie des Systèmes Complexes, EILCO (Calais)</b>
+        <span>Depuis septembre 2026</span>
+      </li>
+
+      <li>
+        <b>Semestre 1 : mathématiques, traitement du signal et imagerie</b>
+        <span>2026</span>
+      </li>
+
+      <li>
+        <b>Master 1 Data Science, IMSP, UAC (Bénin)</b>
+        <span>2025-2026</span>
+      </li>
+
+      <li>
+        <b>Licence TIC, IMSP, UAC (Bénin)</b>
+        <span>Obtenue</span>
+      </li>
+
+      <li>
+        <b>Licence Mathématiques Fondamentales, FAST, UAC (Bénin)</b>
+        <span>Obtenue</span>
+      </li>
+
+      <li>
+        <b>Stagiaire informatique, Cour Suprême du Bénin</b>
+        <span>3 mois · 2024</span>
+      </li>
+
     </ul>
   </div>
 </section>
 
+
+<!-- CONTACT -->
 <section id="contact" style="border-bottom:0">
   <div class="wrap">
+
     <h2>Me contacter</h2>
-    <p class="lead">Je réponds aux propositions de stage et d'échange sur la data science.</p>
+
+    <p class="lead">
+      Je suis ouvert aux propositions de stage et aux échanges
+      autour du calcul scientifique, de la Data Science et
+      de l'intelligence artificielle.
+    </p>
+
     <div class="cta">
-      <a class="btn main" href="mailto:mathieu.djossou@imsp-uac.org">Envoyer un email</a>
-      <a class="btn" href="https://www.linkedin.com/in/mathieu-djossou-8766a2401/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/bd-git20" target="_blank" rel="noopener">GitHub</a>
+
+      <a class="btn main"
+         href="mailto:mathieu.djossou@imsp-uac.org">
+        Envoyer un email
+      </a>
+
+      <a class="btn"
+         href="https://www.linkedin.com/in/mathieu-djossou-8766a2401/"
+         target="_blank" rel="noopener">
+        LinkedIn
+      </a>
+
+      <a class="btn"
+         href="https://github.com/bd-git20"
+         target="_blank" rel="noopener">
+        GitHub
+      </a>
+
     </div>
+
   </div>
 </section>
+
 </main>
 
-<footer><div class="wrap">© 2026 Mathieu Djossou</div></footer>
 
+<footer>
+  <div class="wrap">
+    © 2026 Mathieu Djossou
+  </div>
+</footer>
+
+
+<!-- JAVASCRIPT -->
 <script>
 (function(){
-  var root=document.documentElement,btn=document.getElementById('theme');
-  var saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
-  var theme=saved||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-  function apply(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'Mode clair':'Mode sombre';try{localStorage.setItem('theme',t)}catch(e){}}
-  apply(theme);
-  btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark')});
 
-  var base='https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/';
-  document.querySelectorAll('.chips').forEach(function(box){
-    box.dataset.d.split('|').forEach(function(item){
-      var p=item.split(':'),id=p[0],name=p[1];
-      var chip=document.createElement('span');chip.className='chip';
-      var i=document.createElement('i');
-      if(id){var im=new Image();im.alt='';im.src=base+id+'/'+id+'-original.svg';
-        im.onerror=function(){im.remove();i.textContent=name.slice(0,2)};i.appendChild(im)}
-      else{i.textContent=name.slice(0,2)}
-      chip.appendChild(i);chip.appendChild(document.createTextNode(name));box.appendChild(chip);
-    });
+  /* GESTION DU THEME */
+  var root = document.documentElement;
+  var btn = document.getElementById('theme');
+
+  var saved = null;
+
+  try{
+    saved = localStorage.getItem('theme');
+  }catch(e){}
+
+  var theme = saved ||
+    (window.matchMedia &&
+     matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light');
+
+  function apply(t){
+
+    root.setAttribute('data-theme', t);
+
+    btn.textContent =
+      t === 'dark' ? 'Mode clair' : 'Mode sombre';
+
+    try{
+      localStorage.setItem('theme', t);
+    }catch(e){}
+  }
+
+  apply(theme);
+
+  btn.addEventListener('click', function(){
+
+    apply(
+      root.getAttribute('data-theme') === 'dark'
+        ? 'light'
+        : 'dark'
+    );
+
   });
 
-  var fb=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('.card');
-  fb.forEach(function(b){b.addEventListener('click',function(){
-    fb.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
-    var f=b.dataset.f;cards.forEach(function(c){c.hidden=!(f==='all'||c.dataset.t===f)});
-  })});
+
+  /* GENERATION DES COMPETENCES */
+  var base =
+    'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/';
+
+  document.querySelectorAll('.chips').forEach(function(box){
+
+    box.dataset.d.split('|').forEach(function(item){
+
+      var p = item.split(':');
+      var id = p[0];
+      var name = p[1];
+
+      var chip = document.createElement('span');
+      chip.className = 'chip';
+
+      var i = document.createElement('i');
+
+      if(id){
+
+        var im = new Image();
+
+        im.alt = '';
+        im.src = base + id + '/' + id + '-original.svg';
+
+        im.onerror = function(){
+          im.remove();
+          i.textContent = name.slice(0,2);
+        };
+
+        i.appendChild(im);
+
+      }else{
+
+        i.textContent = name.slice(0,2);
+
+      }
+
+      chip.appendChild(i);
+      chip.appendChild(document.createTextNode(name));
+
+      box.appendChild(chip);
+
+    });
+
+  });
+
+
+  /* FILTRAGE DES PROJETS */
+  var fb = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('.card');
+
+  fb.forEach(function(b){
+
+    b.addEventListener('click', function(){
+
+      fb.forEach(function(x){
+        x.setAttribute('aria-pressed', 'false');
+      });
+
+      b.setAttribute('aria-pressed', 'true');
+
+      var f = b.dataset.f;
+
+      cards.forEach(function(c){
+
+        c.hidden = !(
+          f === 'all' ||
+          c.dataset.t === f
+        );
+
+      });
+
+    });
+
+  });
+
 })();
 </script>
+
 </body>
 </html>
